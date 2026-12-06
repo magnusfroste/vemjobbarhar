@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vem jobbar här? – yrken i närområdet</title>
+<meta name="description" content="Lär dig vad människor jobbar med i närområdet: var de arbetar, vad de använder och vem du ska fråga.">
+<meta name="theme-color" content="#FBF7EF">
+<meta name="skolappar:kotten" content="top-left">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte"></div>
+    <h1>Vem jobbar här?</h1>
+    <p class="ingress">Titta på bilderna och tryck på rätt. Brandmannen, bagaren, bibliotekarien och många fler.</p>
+    <button id="spela" class="stor">Spela</button>
+
+    <details class="larare">
+      <summary>För dig som vuxen</summary>
+      <p><strong>Samhällskunskap åk 1–3.</strong> Appen tränar yrken och verksamheter i närområdet: barnet kopplar en yrkesroll till arbetsplatsen, till redskapet som hör till jobbet och till situationen där man behöver den yrkesrollen.</p>
+      <p class="citat">”Yrken och verksamheter i närområdet.”</p>
+      <p class="citat">”Centrala samhällsfunktioner, till exempel sjukvård, räddningstjänst och skola.”</p>
+      <p class="liten">Läroplan för grundskolan, Lgr22, kursplan i samhällskunskap. Alla frågor läses upp med inspelad röst, så appen fungerar även för den som inte läser än. Röst: OmniVoice (se <span lang="en">ljud/ATTRIBUTION.txt</span>).</p>
+    </details>
+  </div>
+</div>
+
+<main id="spel" hidden>
+  <header>
+    <button id="nivaKnapp" class="chip" aria-label="Byt nivå">Nivå 1</button>
+    <span class="chip" aria-label="Antal stjärnor"><span class="stjarna">★</span> <span id="stjarnTal">0</span></span>
+    <button id="ljudknapp" class="chip ikon" aria-label="Stäng av ljudet">🔊</button>
+  </header>
+
+  <div id="fragaRad"><h2 id="fraga"></h2></div>
+
+  <div id="kortRad" role="group" aria-label="Svarsbilder"></div>
+
+  <div id="fbRad">
+    <div id="kotteRuta" aria-hidden="true"></div>
+    <p id="fbText" role="status" aria-live="polite"></p>
+  </div>
+</main>
+
+<div id="ruta" hidden>
+  <div id="rutaKotte" aria-hidden="true"></div>
+  <h2>Klart!</h2>
+  <p id="rutaText"></p>
+  <button id="spelaIgen" class="stor">Spela igen</button>
+</div>
+
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
