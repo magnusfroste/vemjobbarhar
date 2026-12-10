@@ -99,7 +99,9 @@ const citat = [
 citat.forEach(c => ok('citat ordagrant: ' + c.slice(0, 30), html.includes(c)));
 
 /* 10. katalogregler */
-ok('inga utgående länkar', !/(href|src)="https?:\/\/(?!www\.skolappar\.org)/.test(html));
+/* canonical, og:url och delningsbild (appens egen adress och katalogens bild) och länken till katalogsidan är metadata och länkar, inget som laddas */
+const DELNING = /(href|content)="https:\/\/(vemjobbarhar|www)\.skolappar\.org\/[^"]*"/g;
+ok('inga utgående länkar', !/(href|src)="https?:\/\/(?!www\.skolappar\.org)/.test(html.replace(DELNING, '')));
 ok('inget konto, ingen inloggning', !/login|logga in|skapa konto|password/i.test(html + app));
 ok('ingen analytics utöver kotten', !/gtag|googletagmanager|analytics\.js|plausible|matomo/i.test(html + app));
 ok('kottens hörn: header har vänsterluft', /padding-left: calc\(80px \+ env\(safe-area-inset-left\)\)/.test(css));
