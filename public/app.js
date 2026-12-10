@@ -259,9 +259,11 @@
   }
 
   /* ---------- en uppgift ---------- */
+  let uppgNr = 0;
   function visa() {
     const t = S.uppg;
     S.forsok = 0;
+    uppgNr += 1;
     S.fas = 'fraga';
     $('#fraga').textContent = t.fraga;
     const rad = $('#kortRad');
@@ -296,7 +298,11 @@
     setKotte('firar', S.uppg.rattText);
     uppdateraHud();
     speak(S.uppg.rattText);
-    timer = setTimeout(nasta, 2100);
+    /* vidare först när rösten har läst klart, och bara om barnet är kvar på samma uppgift */
+    const nr = uppgNr;
+    timer = setTimeout(function () {
+      window.__rostNar(function () { if (nr === uppgNr && S.fas === 'klar') nasta(); });
+    }, 2100);
   }
 
   function fel() {
